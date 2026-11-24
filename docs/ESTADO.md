@@ -4,7 +4,7 @@
 > Mantenerlo corto: solo el presente. La historia vive en git y en DECISIONES.md.
 
 **Última actualización:** 2026-11-23
-**Versión:** v2.0.0 en `main` (tag puesto, rediseño de la portada); **despliegue en Vercel por confirmar** (ver "Despliegue"). v1.9.1: Next.js 16.4.6 (corrige dos avisos de seguridad); v1.9.0: foto de la tarjeta elegida desde un avance en `/admin` (migración 015); v1.8.1: área construida 47.50 m² (con el corredor techado) fuera de los titulares; v1.8.0: precio por modalidad de venta ($69,000 y $85,000), ilustración en la pantalla 3 del hero, fachada sin bloque visto; antes: foto de los bastones en el hero, sección "Hermano cercano" (salvadoreños en el exterior), casas vendidas ocultas, Diario de obra y panel `/admin`; desplegado en el dominio, sin lanzar (noindex); portal de clientes encendido
+**Versión:** v2.0.0 en `main`, desplegada y verificada en el dominio (rediseño de la portada); repositorio público en GitHub desde el 2026-11-23. v1.9.1: Next.js 16.4.6 (corrige dos avisos de seguridad); v1.9.0: foto de la tarjeta elegida desde un avance en `/admin` (migración 015); v1.8.1: área construida 47.50 m² (con el corredor techado) fuera de los titulares; v1.8.0: precio por modalidad de venta ($69,000 y $85,000), ilustración en la pantalla 3 del hero, fachada sin bloque visto; antes: foto de los bastones en el hero, sección "Hermano cercano" (salvadoreños en el exterior), casas vendidas ocultas, Diario de obra y panel `/admin`; desplegado en el dominio, sin lanzar (noindex); portal de clientes encendido
 
 ## Fase actual
 **Fases 6 y 7 cerradas en `v1.0.0` (2026-10-31): el sitio está desplegado en
@@ -47,8 +47,15 @@ quitar de `.env.local`). Lo que falta para lanzar está en "Siguiente".
   no pesan (con movimiento reducido, TBT 600–680 ms). Sin corregir: el usuario decide.
 - Capturas aprobadas; merge `55e01ea`, tag `v2.0.0` y push (2026-11-23). **Vercel bloqueó los
   despliegues de `69cc82c` (v1.9.1) y `55e01ea` (v2.0.0)** porque el push salió con otra cuenta de
-  GitHub: el último desplegado es `17ca2b6` (v1.9.0). Commit vacío `0e36cbb` empujado con la
-  cuenta fijada; falta confirmar el despliegue y las comprobaciones en el dominio.
+  GitHub: el último desplegado era `17ca2b6` (v1.9.0). Con la cuenta fijada se desplegó `ea0f674`
+  (incluye la v1.9.1 y la v2.0.0). **Verificado con lecturas en el dominio (2026-11-23):** `/`,
+  `/casas`, la ficha, `/inversionistas`, `/portal`, `/admin` y `/privacidad` responden 200 con
+  `X-Robots-Tag` y meta `noindex, nofollow`; el pie muestra `constructorarocafuerte.com` (sin
+  `localhost`); el h1 de la portada es "Casas de calidad comprobable." y los clics de la portada
+  son `comprar`/`hero` (2), `construir`/`precios`, `general`/`flotante` (2), `general`/`hermanos` y
+  `general`/`pie`. Lighthouse: lo mide el usuario con PageSpeed Insights en el dominio.
+- `.gitignore` ignora todos los `.env*` salvo `.env.example` (antes de hacer público el
+  repositorio; auditoría del historial sin secretos).
 
 ### Foto de la tarjeta desde un avance (`v1.9.0`, en `main`, 2026-11-17)
 - Panel: "Usar como foto de la tarjeta" en cada foto de "Avance nuevo" (una sola; desactivada sin
