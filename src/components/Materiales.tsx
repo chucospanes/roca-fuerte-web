@@ -4,20 +4,17 @@ import { esparta } from "@/content/esparta";
 // La columna "Por qué" está oculta hasta tener las razones (decisión del 2026-11-04); el dato
 // sigue en `esparta.materiales` (`porQue`).
 
-/**
- * Mínimo de filas confirmadas para mostrar la tabla. Temporal hasta que los materiales se editen
- * desde el panel (P2): con menos, una tabla de 1 o 2 filas se ve incompleta (2026-12-07).
- */
-const MINIMO_CONFIRMADOS = 3;
+/** Debajo de la tabla: el resto se publica conforme se compra (decisión del usuario, 2026-12-07). */
+const NOTA_RESTO = "El resto de materiales se publica conforme se compra, con su factura.";
 
 /**
  * Materiales del modelo Esparta, en la ficha de cada casa con esa planta, debajo de "Modelo
  * Esparta" (decisión del usuario, 2026-11-23). Solo las filas con especificación confirmada: las
- * "Por confirmar" no se muestran al público. Con menos de 3 confirmadas, la sección no aparece.
+ * "Por confirmar" no se muestran al público. Sin ninguna confirmada, la sección no aparece.
  */
 export function Materiales() {
   const materiales = esparta.materiales.filter((mat) => !esPendiente(mat.especificacion));
-  if (materiales.length < MINIMO_CONFIRMADOS) return null;
+  if (materiales.length === 0) return null;
   return (
     <section id="materiales" className="mt-12 scroll-mt-20">
       <h2 className="font-display text-2xl font-extrabold">Materiales y especificaciones</h2>
@@ -36,6 +33,7 @@ export function Materiales() {
           </li>
         ))}
       </ul>
+      <p className="mt-3 text-ink-muted">{NOTA_RESTO}</p>
     </section>
   );
 }

@@ -1029,8 +1029,9 @@ Solo la P1, ampliada:
 - **Modalidades:** `admin_editar_modalidad` (nombre, precio, nota, disponible). Nunca se borran;
   retirarla pide escribir RETIRAR, y la base no deja sin ninguna forma de compra a una casa a la
   venta. El lote y los estacionamientos se editan en la P2.
-- **Materiales públicos (temporal hasta la P2):** solo filas confirmadas y, con menos de 3, la tabla
-  no aparece (hoy hay 2: bloque y acero). Cambio de código, no de datos. La ficha premium (apagada)
-  no cambia.
+- **Materiales públicos (temporal hasta la P2):** solo las filas confirmadas (hoy bloque y acero) y
+  debajo "El resto de materiales se publica conforme se compra, con su factura."; sin ninguna
+  confirmada, la sección no aparece. (Se descartó ocultarla con menos de 3 filas.) Cambio de
+  código, no de datos. La ficha premium (apagada) no cambia.
 - Todo con `es_admin()`, candados ALTO, el antes y el después en `registro_admin` y `updateTag` en lo
   que toca la ficha.
