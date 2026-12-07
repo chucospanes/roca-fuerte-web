@@ -123,6 +123,8 @@ export type Avance = {
   video_url: string | null;
   /** Publicación en la ficha de su casa (010), o null. */
   publicacion_id: string | null;
+  /** Borrado lógico (017): con fecha, el portal del cliente no lo muestra. */
+  archivado_at: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -191,7 +193,10 @@ export type CasaVentaImagen = {
   ruta: string;
   ancho: number;
   alto: number;
+  /** Respaldo: si la foto sale de un avance (publicacion_id), el sitio arma el alt con su título vigente (017). */
   alt: string;
+  /** Publicación de la que sale la foto (017); null en las fotos propias. */
+  publicacion_id: string | null;
   created_at: string;
 };
 

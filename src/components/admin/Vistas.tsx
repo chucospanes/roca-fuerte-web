@@ -98,10 +98,14 @@ export function VistaObraAdmin({ detalle, hoy }: { detalle: ObraAdminDetalle; ho
         ) : (
           <ul className="mt-3 space-y-3">
             {avances.map((a) => (
-              <li key={a.id} className="rounded-md border border-piedra-200 bg-blanco p-4">
+              <li
+                key={a.id}
+                className={`rounded-md border p-4 ${a.archivado_at ? "border-dashed border-piedra-300 bg-piedra-50" : "border-piedra-200 bg-blanco"}`}
+              >
                 <p className="text-sm text-piedra-600">
                   {fecha(a.fecha)}
                   {a.etapa_id && nombreEtapa.get(a.etapa_id) && ` · ${nombreEtapa.get(a.etapa_id)}`}
+                  {a.archivado_at && <span className="font-semibold text-piedra-800"> · Archivado (el cliente no lo ve)</span>}
                 </p>
                 <p className="font-semibold">{a.titulo}</p>
                 <p className="text-sm text-piedra-700">
@@ -112,9 +116,9 @@ export function VistaObraAdmin({ detalle, hoy }: { detalle: ObraAdminDetalle; ho
                   href={`/admin/obras/${obra.id}/avances/${a.id}`}
                   className="mt-2 inline-flex min-h-11 items-center font-semibold text-terracota"
                 >
-                  Agregar fotos →
+                  Editar, fotos y archivar →
                 </Link>
-                {casa && (
+                {casa && !a.archivado_at && (
                   <PublicacionAvance
                     avanceId={a.id}
                     fotos={a.fotos.length}

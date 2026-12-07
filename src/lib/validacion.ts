@@ -298,8 +298,44 @@ export const esquemaAvanceNuevo = z.object({
     }),
 });
 
+/** Editar un avance (017): los mismos campos que el avance nuevo, sobre un avance existente. */
+export const esquemaEditarAvance = esquemaAvanceNuevo.omit({ obraId: true }).extend({ avanceId: z.uuid() });
+
+/** Palabra que hay que escribir para retirar una modalidad (dejarla no disponible). */
+export const CONFIRMACION_RETIRAR = "RETIRAR";
+
+/**
+ * Editar una modalidad (017): nombre, precio, nota y disponible. Las modalidades no se borran;
+ * retirarla (disponible = false) pide escribir RETIRAR. Precio vacío = "Consultar".
+ */
+export const esquemaEditarModalidad = z.object({
+  modalidadId: z.uuid(),
+  nombre: z
+    .string()
+    .trim()
+    .min(2, { error: "Escribe el nombre del plan (al menos 2 letras)." })
+    .max(80, { error: "El nombre es muy largo (máximo 80 caracteres)." }),
+  precio: z
+    .number({ error: "Escribe el precio en dólares, sin comas ni signo." })
+    .int({ error: "El precio va en dólares enteros." })
+    .min(1000, { error: "El precio debe ser de al menos $1,000." })
+    .max(5000000, { error: "El precio debe ser de $5,000,000 o menos." })
+    .nullable(),
+  nota: z
+    .string()
+    .trim()
+    .max(200, { error: "La nota es muy larga (máximo 200 caracteres)." })
+    .transform((t) => (t === "" ? null : t))
+    .refine((t) => t === null || t.length >= 2, { error: "La nota debe tener al menos 2 caracteres (o déjala vacía)." })
+    .nullable(),
+  disponible: z.boolean(),
+  confirmacion: z.string().trim().optional(),
+});
+
 export type DatosCambioEtapa = z.infer<typeof esquemaCambioEtapa>;
 export type DatosAvanceNuevo = z.infer<typeof esquemaAvanceNuevo>;
+export type DatosEditarAvance = z.infer<typeof esquemaEditarAvance>;
+export type DatosEditarModalidad = z.infer<typeof esquemaEditarModalidad>;
 
 export type DatosClic = z.infer<typeof esquemaClic>;
 export type DatosDesbloqueo = z.infer<typeof esquemaDesbloqueo>;

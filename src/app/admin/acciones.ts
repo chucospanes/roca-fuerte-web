@@ -5,7 +5,13 @@ import { TAG_CASAS } from "@/lib/casas";
 import { crearClienteServidor, sesionVerificada } from "@/lib/supabase/servidor";
 import { z } from "zod";
 import { medidasJpg } from "@/lib/jpg";
-import { esquemaAvanceNuevo, esquemaCambioEtapa } from "@/lib/validacion";
+import {
+  CONFIRMACION_RETIRAR,
+  esquemaAvanceNuevo,
+  esquemaCambioEtapa,
+  esquemaEditarAvance,
+  esquemaEditarModalidad,
+} from "@/lib/validacion";
 
 /**
  * Server Actions del panel /admin. Cualquiera puede invocarlas con un POST: cada una valida
@@ -343,4 +349,153 @@ export async function elegirPortada(
   // la versión anterior mientras se regenera)
   updateTag(TAG_CASAS);
   return { ok: true, datos: { ancho: medidas.ancho, alto: medidas.alto } };
+}
+
+// ---------------------------------------------------------------------------------------
+// Edición sin SQL, P1 (017). Las funciones de la base hacen todo en una transacción y dejan
+// el antes y el después en registro_admin. Lo que toca la ficha refresca la caché pública de
+// inmediato (updateTag): el cambio se ve en la siguiente visita.
+// ---------------------------------------------------------------------------------------
+
+/** Si el error no es un candado ALTO (los esperables), se deja en el log del servidor. */
+function registrarError(que: string, error: NonNullable<ErrorBase>) {
+  if (!error.message?.startsWith("ALTO: ")) {
+    console.error(`[admin] ${que} falló`, { codigo: error.code, mensaje: error.message });
+  }
+}
+
+/**
+ * Edita un avance (fecha, título, texto, video y etapa). Si está publicado, la base cambia su
+ * copia en la ficha en la misma transacción; la foto de la tarjeta toma el título nuevo sola.
+ */
+export async function editarAvance(entrada: unknown): Promise<ResultadoAdmin<{ cambio: boolean; publicado: boolean }>> {
+  const datos = esquemaEditarAvance.safeParse(entrada);
+  if (!datos.success) return { ok: false, mensaje: primerError(datos.error.issues) };
+  if (!(await sesionVerificada())) return { ok: false, mensaje: "Tu sesión venció. Vuelve a entrar." };
+  const supabase = await crearClienteServidor();
+
+  const { data, error } = await supabase
+    .rpc("admin_editar_avance", {
+      p_avance_id: datos.data.avanceId,
+      p_fecha: datos.data.fecha,
+      p_titulo: datos.data.titulo,
+      p_descripcion: datos.data.descripcion ?? null,
+      p_video_url: datos.data.video ?? null,
+      p_etapa_orden: datos.data.etapaOrden,
+    })
+    .single<{ avance_id: string; publicacion_id: string | null; cambio: boolean }>();
+  if (error || !data) {
+    if (error) registrarError("editar avance", error);
+    return { ok: false, mensaje: error ? mensajeDeError(error) : "No se pudo guardar." };
+  }
+  if (data.cambio && data.publicacion_id) updateTag(TAG_CASAS);
+  return { ok: true, datos: { cambio: data.cambio, publicado: data.publicacion_id !== null } };
+}
+
+/** Archiva un avance (borrado lógico): deja de verse en el portal. Solo si no está en la ficha. */
+export async function archivarAvance(avanceId: unknown): Promise<ResultadoAdmin<null>> {
+  const id = esquemaIdAvance.safeParse(avanceId);
+  if (!id.success) return { ok: false, mensaje: "Avance no válido." };
+  if (!(await sesionVerificada())) return { ok: false, mensaje: "Tu sesión venció. Vuelve a entrar." };
+  const supabase = await crearClienteServidor();
+  const { error } = await supabase.rpc("admin_archivar_avance", { p_avance_id: id.data });
+  if (error) {
+    registrarError("archivar avance", error);
+    return { ok: false, mensaje: mensajeDeError(error) };
+  }
+  return { ok: true, datos: null };
+}
+
+/** Devuelve un avance archivado al portal. */
+export async function restaurarAvance(avanceId: unknown): Promise<ResultadoAdmin<null>> {
+  const id = esquemaIdAvance.safeParse(avanceId);
+  if (!id.success) return { ok: false, mensaje: "Avance no válido." };
+  if (!(await sesionVerificada())) return { ok: false, mensaje: "Tu sesión venció. Vuelve a entrar." };
+  const supabase = await crearClienteServidor();
+  const { error } = await supabase.rpc("admin_restaurar_avance", { p_avance_id: id.data });
+  if (error) {
+    registrarError("restaurar avance", error);
+    return { ok: false, mensaje: mensajeDeError(error) };
+  }
+  return { ok: true, datos: null };
+}
+
+const esquemaQuitarFoto = z.object({
+  avanceId: z.uuid(),
+  foto: z.string().regex(/^[0-9]{2,3}\.jpg$/),
+});
+
+/**
+ * Quita una foto de la ficha: la base fija la lista sin ella (admin_fijar_fotos_publicacion, que
+ * no deja quitar la foto de la tarjeta) y aquí se borra su copia del bucket público. La foto
+ * original sigue en el portal.
+ */
+export async function quitarFotoFicha(entrada: unknown): Promise<ResultadoAdmin<{ fotos: number; copiaBorrada: boolean }>> {
+  const datos = esquemaQuitarFoto.safeParse(entrada);
+  if (!datos.success) return { ok: false, mensaje: "Foto no válida." };
+  if (!(await sesionVerificada())) return { ok: false, mensaje: "Tu sesión venció. Vuelve a entrar." };
+  const supabase = await crearClienteServidor();
+
+  const avance = await leerAvance(supabase, datos.data.avanceId);
+  if (!avance?.publicacionId) return { ok: false, mensaje: "Este avance no está publicado en la ficha." };
+  const { data: pub } = await supabase
+    .from("casas_venta_avances")
+    .select("casa_id, fotos")
+    .eq("id", avance.publicacionId)
+    .maybeSingle<{ casa_id: string; fotos: string[] }>();
+  if (!pub) return { ok: false, mensaje: "No se encontró la publicación." };
+  if (!pub.fotos.includes(datos.data.foto)) return { ok: false, mensaje: "Esa foto ya no está en la ficha." };
+
+  const restantes = pub.fotos.filter((f) => f !== datos.data.foto);
+  const { data, error } = await supabase
+    .rpc("admin_fijar_fotos_publicacion", { p_publicacion_id: avance.publicacionId, p_fotos: restantes })
+    .single<{ publicacion_id: string; fotos: number }>();
+  if (error || !data) {
+    if (error) registrarError("quitar foto de la ficha", error);
+    return { ok: false, mensaje: error ? mensajeDeError(error) : "No se pudo quitar la foto." };
+  }
+  updateTag(TAG_CASAS);
+
+  // La copia pública ya no está en la lista: se borra del bucket (si falla, ya no se ve igual)
+  const ruta = `${pub.casa_id}/avances/${avance.publicacionId}/${datos.data.foto}`;
+  const { data: borrados, error: errorBorrado } = await supabase.storage.from(BUCKET_PUBLICO).remove([ruta]);
+  if (errorBorrado) console.error("[admin] borrar copia falló", { mensaje: errorBorrado.message });
+  return { ok: true, datos: { fotos: data.fotos, copiaBorrada: (borrados?.length ?? 0) === 1 } };
+}
+
+/**
+ * Edita una modalidad de venta (nombre, precio, nota, disponible). Retirarla (que deje de estar
+ * disponible) exige escribir RETIRAR; la base además no deja sin ninguna a una casa a la venta.
+ */
+export async function editarModalidad(entrada: unknown): Promise<ResultadoAdmin<{ cambio: boolean }>> {
+  const datos = esquemaEditarModalidad.safeParse(entrada);
+  if (!datos.success) return { ok: false, mensaje: primerError(datos.error.issues) };
+  if (!(await sesionVerificada())) return { ok: false, mensaje: "Tu sesión venció. Vuelve a entrar." };
+  const supabase = await crearClienteServidor();
+
+  const { data: actual } = await supabase
+    .from("casas_venta_modalidades")
+    .select("disponible")
+    .eq("id", datos.data.modalidadId)
+    .maybeSingle<{ disponible: boolean }>();
+  if (!actual) return { ok: false, mensaje: "No se encontró la modalidad." };
+  if (actual.disponible && !datos.data.disponible && datos.data.confirmacion !== CONFIRMACION_RETIRAR) {
+    return { ok: false, mensaje: `Para retirarla, escribe ${CONFIRMACION_RETIRAR} en la confirmación.` };
+  }
+
+  const { data, error } = await supabase
+    .rpc("admin_editar_modalidad", {
+      p_modalidad_id: datos.data.modalidadId,
+      p_nombre: datos.data.nombre,
+      p_precio_usd: datos.data.precio,
+      p_nota: datos.data.nota,
+      p_disponible: datos.data.disponible,
+    })
+    .single<{ modalidad_id: string; casa_id: string; cambio: boolean }>();
+  if (error || !data) {
+    if (error) registrarError("editar modalidad", error);
+    return { ok: false, mensaje: error ? mensajeDeError(error) : "No se pudo guardar." };
+  }
+  if (data.cambio) updateTag(TAG_CASAS);
+  return { ok: true, datos: { cambio: data.cambio } };
 }
