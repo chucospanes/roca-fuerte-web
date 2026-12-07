@@ -4,6 +4,9 @@ import { esparta } from "@/content/esparta";
 // La columna "Por qué" está oculta hasta tener las razones (decisión del 2026-11-04); el dato
 // sigue en `esparta.materiales` (`porQue`).
 
+/** Debajo de la tabla: el resto se publica conforme se compra (decisión del usuario, 2026-12-07). */
+const NOTA_RESTO = "El resto de materiales se publica conforme se compra, con su factura.";
+
 /**
  * Materiales del modelo Esparta, en la ficha de cada casa con esa planta, debajo de "Modelo
  * Esparta" (decisión del usuario, 2026-11-23). Solo las filas con especificación confirmada: las
@@ -30,6 +33,7 @@ export function Materiales() {
           </li>
         ))}
       </ul>
+      <p className="mt-3 text-ink-muted">{NOTA_RESTO}</p>
     </section>
   );
 }

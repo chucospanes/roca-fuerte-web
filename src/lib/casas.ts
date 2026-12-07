@@ -30,7 +30,7 @@ import { videoObra, type VideoObra } from "@/lib/video";
 
 export const BUCKET_CASAS = "casas";
 
-export type Imagen = Omit<CasaVentaImagen, "casa_id" | "created_at" | "ruta"> & { url: string };
+export type Imagen = Omit<CasaVentaImagen, "casa_id" | "created_at" | "ruta" | "publicacion_id"> & { url: string };
 /** Modalidad de venta (013): lote, estacionamientos y precio. Solo las disponibles (RLS). */
 export type Modalidad = Pick<
   CasaVentaModalidad,
@@ -65,13 +65,19 @@ const COLUMNAS =
   "id, slug, orden, nombre, modelo, descripcion, distrito, municipio, departamento, estado, etapa_actual, planta_esparta, construccion_m2, dormitorios, banos, agua, electricidad, aguas_negras, incluye, video_url";
 const COLUMNAS_MODALIDAD =
   "id, casa_id, orden, nombre, lote_frente_m, lote_fondo_m, lote_m2, estacionamientos, precio_usd, detalles, nota";
-const COLUMNAS_IMAGEN = "id, casa_id, tipo, orden, ruta, ancho, alto, alt";
+/**
+ * La foto que sale de un avance (017) trae el título VIGENTE de su publicación por la llave
+ * `casas_venta_imagenes_publicacion_fk`: con él se arma el alt (y og:image:alt), así corregir el
+ * título de un avance corrige también la foto de la tarjeta.
+ */
+const COLUMNAS_IMAGEN =
+  "id, casa_id, tipo, orden, ruta, ancho, alto, alt, publicacion:casas_venta_avances!casas_venta_imagenes_publicacion_fk(titulo)";
 const COLUMNAS_ETAPA = "id, casa_id, orden, nombre, estado, fecha_inicio, descripcion, video_url";
 const COLUMNAS_AVANCE = "id, casa_id, fecha, titulo, descripcion, video_url, fotos";
 
 type FilaCasa = Omit<CasaListada, "portada" | "modalidades">;
 type FilaModalidad = Modalidad & { casa_id: string };
-type FilaImagen = Omit<CasaVentaImagen, "created_at">;
+type FilaImagen = Omit<CasaVentaImagen, "created_at" | "publicacion_id"> & { publicacion: { titulo: string } | null };
 type FilaEtapa = Omit<CasaVentaEtapa, "created_at" | "updated_at">;
 type FilaAvance = Omit<CasaVentaAvance, "visible" | "created_at" | "updated_at">;
 
@@ -101,8 +107,13 @@ async function leerModalidades(supabase: ReturnType<typeof clientePublico>, casa
     .returns<FilaModalidad[]>();
 }
 
-function imagen({ id, tipo, orden, ancho, alto, alt, ruta }: FilaImagen): Imagen {
-  return { id, tipo, orden, ancho, alto, alt, url: urlImagenCasa(ruta) };
+/** Texto alternativo de una foto que sale de un avance: siempre con el título vigente. */
+export function altFotoDeAvance(titulo: string): string {
+  return `Foto de la obra: ${titulo}`.slice(0, 300);
+}
+
+function imagen({ id, tipo, orden, ancho, alto, alt, ruta, publicacion }: FilaImagen): Imagen {
+  return { id, tipo, orden, ancho, alto, alt: publicacion ? altFotoDeAvance(publicacion.titulo) : alt, url: urlImagenCasa(ruta) };
 }
 
 /** Video solo si es una URL válida de YouTube o Vimeo (la base ya lo exige; se revisa igual). */

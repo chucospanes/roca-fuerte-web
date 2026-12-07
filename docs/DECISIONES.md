@@ -1009,3 +1009,29 @@ la funcionalidad existente.
   usuario (`C:\Proyectos\roca-fuerte-sql\16-renombrar-plan-5x20.sql`, con candados); en el repo
   cambian el ejemplo de la guía de casas y los datos de la prueba 013. La entrada del 2026-11-12
   conserva el nombre viejo (registro histórico).
+
+## 2026-12-07 — Edición sin SQL en `/admin`, P1 (v2.2.0, migración 017)
+Decisión del usuario sobre el plan `docs/ADMIN_EDICION_PLAN.md`, en la rama `feat/admin-edicion`.
+Solo la P1, ampliada:
+- **Editar un avance** (fecha, título, texto, video, etapa): `admin_editar_avance` cambia el avance
+  del portal y, si está publicado, su copia pública en la MISMA transacción (lo que hicieron a mano
+  los SQL 17 y 19). Sin cambios reales no escribe nada ni deja registro.
+- **Texto de la foto de la tarjeta por referencia:** `casas_venta_imagenes.publicacion_id` liga la
+  portada que sale de un avance con su publicación (llave compuesta con la casa, NO ACTION para que
+  el borrado en cascada de una casa no se trabe). El sitio arma el alt, `og:image:alt` y
+  `twitter:image:alt` con el título vigente; `alt` queda como respaldo. Se descartó seguir copiando
+  el texto y actualizar las copias al editar: cualquier vía nueva de edición podía olvidarlas (el
+  caso del SQL 18).
+- **Archivar avances** (borrado lógico, `avances.archivado_at`): solo si no está publicado (CHECK en
+  la base); el portal deja de mostrarlo; se restaura. No se borra nada, ni las fotos.
+- **Quitar una foto de la ficha:** pantalla nueva sobre `admin_fijar_fotos_publicacion` (ya
+  existía); borra solo la copia pública. La foto de la tarjeta no se puede quitar.
+- **Modalidades:** `admin_editar_modalidad` (nombre, precio, nota, disponible). Nunca se borran;
+  retirarla pide escribir RETIRAR, y la base no deja sin ninguna forma de compra a una casa a la
+  venta. El lote y los estacionamientos se editan en la P2.
+- **Materiales públicos (temporal hasta la P2):** solo las filas confirmadas (hoy bloque y acero) y
+  debajo "El resto de materiales se publica conforme se compra, con su factura."; sin ninguna
+  confirmada, la sección no aparece. (Se descartó ocultarla con menos de 3 filas.) Cambio de
+  código, no de datos. La ficha premium (apagada) no cambia.
+- Todo con `es_admin()`, candados ALTO, el antes y el después en `registro_admin` y `updateTag` en lo
+  que toca la ficha.

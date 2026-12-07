@@ -3,7 +3,7 @@ import "server-only";
 import { urlImagenCasa } from "@/lib/casas";
 import { BUCKET_OBRAS, carpetaFotos } from "@/lib/portal";
 import { crearClienteServidor } from "@/lib/supabase/servidor";
-import type { Avance, CasaVenta, CasaVentaAvance, Etapa, Obra } from "@/lib/supabase/tipos";
+import type { Avance, CasaVenta, CasaVentaAvance, CasaVentaModalidad, Etapa, Obra } from "@/lib/supabase/tipos";
 import { esquemaIdPortal } from "@/lib/validacion";
 
 /**
@@ -65,13 +65,16 @@ export type FotoPublicada = { nombre: string; url: string; esPortada: boolean };
 /** Estado de la publicación de un avance en la ficha de su casa (010) y sus fotos públicas. */
 export type PublicacionAdmin = { id: string; visible: boolean; fotos: number; publicadas: FotoPublicada[] };
 
-export type AvanceAdmin = Pick<Avance, "id" | "fecha" | "titulo" | "etapa_id" | "video_url"> & {
+export type AvanceAdmin = Pick<Avance, "id" | "fecha" | "titulo" | "descripcion" | "etapa_id" | "video_url" | "archivado_at"> & {
   fotos: string[];
   publicacion: PublicacionAdmin | null;
 };
 
-type FilaAvanceAdmin = Pick<Avance, "id" | "fecha" | "titulo" | "etapa_id" | "video_url" | "publicacion_id">;
-const COLUMNAS_AVANCE_ADMIN = "id, fecha, titulo, etapa_id, video_url, publicacion_id";
+type FilaAvanceAdmin = Pick<
+  Avance,
+  "id" | "fecha" | "titulo" | "descripcion" | "etapa_id" | "video_url" | "publicacion_id" | "archivado_at"
+>;
+const COLUMNAS_AVANCE_ADMIN = "id, fecha, titulo, descripcion, etapa_id, video_url, publicacion_id, archivado_at";
 
 export type ObraAdminDetalle = {
   obra: Obra;
@@ -153,7 +156,12 @@ export async function leerAvanceAdmin(obraId: string, avanceId: string): Promise
   const fotos = await fotosDeAvance(obraId, avanceId);
   if (fotos === null) return null;
   const { publicacion_id, ...avance } = data;
-  const publicaciones = await leerPublicaciones(publicacion_id ? [publicacion_id] : [], null);
+  // La portada de la casa de la obra: para marcar (y no dejar quitar) la foto de la tarjeta
+  const { data: obra } = await supabase.from("obras").select("casa_id").eq("id", obraId).maybeSingle<{ casa_id: string | null }>();
+  const publicaciones = await leerPublicaciones(
+    publicacion_id ? [publicacion_id] : [],
+    await rutaPortada(obra?.casa_id ?? null),
+  );
   return { ...avance, fotos, publicacion: publicacion_id ? (publicaciones.get(publicacion_id) ?? null) : null };
 }
 
@@ -213,6 +221,73 @@ async function fotosDeAvance(obraId: string, avanceId: string): Promise<string[]
     return null;
   }
   return (data ?? []).filter((a) => a.id !== null).map((a) => a.name);
+}
+
+/** Etapas de una obra (orden y nombre), para elegir la etapa al editar un avance. */
+export type EtapaOpcion = Pick<Etapa, "id" | "orden" | "nombre">;
+export async function leerEtapasAdmin(obraId: string): Promise<EtapaOpcion[]> {
+  if (!esquemaIdPortal.safeParse(obraId).success) return [];
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("etapas")
+    .select("id, orden, nombre")
+    .eq("obra_id", obraId)
+    .order("orden")
+    .returns<EtapaOpcion[]>();
+  if (error) {
+    console.error("[admin] leer etapas falló", { codigo: error.code, mensaje: error.message });
+    return [];
+  }
+  return data;
+}
+
+// ---------------------------------------------------------------------------------------
+// Casas del catálogo y sus modalidades (017). El administrador las lee todas, también las
+// no disponibles y las de casas ocultas (políticas de lectura de 009 y 013).
+// ---------------------------------------------------------------------------------------
+
+export type CasaAdmin = Pick<CasaVenta, "id" | "nombre" | "slug" | "estado" | "publicada">;
+export type ModalidadAdmin = Pick<
+  CasaVentaModalidad,
+  "id" | "orden" | "nombre" | "lote_frente_m" | "lote_fondo_m" | "estacionamientos" | "precio_usd" | "nota" | "disponible"
+>;
+export type CasaAdminDetalle = CasaAdmin & { modalidades: ModalidadAdmin[] };
+
+/** Todas las casas del catálogo, en su orden. `null` si falla. */
+export async function listarCasasAdmin(): Promise<CasaAdmin[] | null> {
+  const supabase = await crearClienteServidor();
+  const { data, error } = await supabase
+    .from("casas_venta")
+    .select("id, nombre, slug, estado, publicada")
+    .order("orden")
+    .returns<CasaAdmin[]>();
+  if (error) {
+    console.error("[admin] listar casas falló", { codigo: error.code, mensaje: error.message });
+    return null;
+  }
+  return data;
+}
+
+/** Una casa con TODAS sus modalidades (también las retiradas). `null` si no existe o falla. */
+export async function leerCasaAdmin(id: string): Promise<CasaAdminDetalle | null> {
+  if (!esquemaIdPortal.safeParse(id).success) return null;
+  const supabase = await crearClienteServidor();
+  const [casa, modalidades] = await Promise.all([
+    supabase.from("casas_venta").select("id, nombre, slug, estado, publicada").eq("id", id).maybeSingle<CasaAdmin>(),
+    supabase
+      .from("casas_venta_modalidades")
+      .select("id, orden, nombre, lote_frente_m, lote_fondo_m, estacionamientos, precio_usd, nota, disponible")
+      .eq("casa_id", id)
+      .order("orden")
+      .returns<ModalidadAdmin[]>(),
+  ]);
+  for (const r of [casa, modalidades]) {
+    if (r.error) {
+      console.error("[admin] leer casa falló", { codigo: r.error.code, mensaje: r.error.message });
+      return null;
+    }
+  }
+  return casa.data ? { ...casa.data, modalidades: modalidades.data ?? [] } : null;
 }
 
 /** Hoy en El Salvador, `AAAA-MM-DD` (valor por defecto de las fechas del panel). */

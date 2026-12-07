@@ -4,7 +4,7 @@
 > Mantenerlo corto: solo el presente. La historia vive en git y en DECISIONES.md.
 
 **Última actualización:** 2026-12-07
-**Versión:** v2.1.0 en `main`, desplegada y verificada en el dominio (página `/construir`); v2.0.0: rediseño de la portada (rediseño de la portada); repositorio público en GitHub desde el 2026-11-23. v1.9.1: Next.js 16.4.6 (corrige dos avisos de seguridad); v1.9.0: foto de la tarjeta elegida desde un avance en `/admin` (migración 015); v1.8.1: área construida 47.50 m² (con el corredor techado) fuera de los titulares; v1.8.0: precio por modalidad de venta ($69,000 y $85,000), ilustración en la pantalla 3 del hero, fachada sin bloque visto; antes: foto de los bastones en el hero, sección "Hermano cercano" (salvadoreños en el exterior), casas vendidas ocultas, Diario de obra y panel `/admin`; desplegado en el dominio, sin lanzar (noindex); portal de clientes encendido
+**Versión:** v2.1.0 en `main`, desplegada y verificada en el dominio (página `/construir`); **v2.2.0 (edición sin SQL en `/admin`, migración 017) unida a `main`**; v2.0.0: rediseño de la portada (rediseño de la portada); repositorio público en GitHub desde el 2026-11-23. v1.9.1: Next.js 16.4.6 (corrige dos avisos de seguridad); v1.9.0: foto de la tarjeta elegida desde un avance en `/admin` (migración 015); v1.8.1: área construida 47.50 m² (con el corredor techado) fuera de los titulares; v1.8.0: precio por modalidad de venta ($69,000 y $85,000), ilustración en la pantalla 3 del hero, fachada sin bloque visto; antes: foto de los bastones en el hero, sección "Hermano cercano" (salvadoreños en el exterior), casas vendidas ocultas, Diario de obra y panel `/admin`; desplegado en el dominio, sin lanzar (noindex); portal de clientes encendido
 
 ## Fase actual
 **Fases 6 y 7 cerradas en `v1.0.0` (2026-10-31): el sitio está desplegado en
@@ -12,6 +12,24 @@ https://constructorarocafuerte.com, sin lanzar.** `site.lanzado` apagado (todo c
 `noindex`), acceso premium apagado y portal de clientes encendido (`site.portalClientes` es
 la constante `true`; la variable `NEXT_PUBLIC_PORTAL_CLIENTES` ya no existe y se puede
 quitar de `.env.local`). Lo que falta para lanzar está en "Siguiente".
+
+### Edición sin SQL en `/admin`, P1 (`v2.2.0`, en `main`, 2026-12-07)
+- Plan: `docs/ADMIN_EDICION_PLAN.md`; decisiones en DECISIONES.md (2026-12-07).
+- Panel: página de cada avance con editar, fotos en la ficha (quitar una), agregar fotos y
+  archivar/restaurar; "Casas del catálogo" en el inicio y `/admin/casas/[id]` con las formas de
+  compra editables. Sitio: alt de la portada con el título vigente; materiales solo con las filas
+  confirmadas y la nota "El resto de materiales se publica conforme se compra, con su factura."
+- **Migración `017_admin_edicion_p1.sql` aplicada por el usuario (2026-12-07).** Su prueba con
+  rollback dio "PRUEBA SUPERADA" (versión `276d99f`: la primera leía `registro_admin` como
+  authenticated, que no tiene SELECT a propósito) y `017_verificacion.sql` (solo lectura) dio las 23
+  comprobaciones en true, con 1 foto de portada ligada a su publicación.
+- Probado: lint, typecheck y build; capturas a 390 y 1440 px del panel con páginas temporales de
+  simulación (sin sesión ni Supabase, sin commit): obra con un avance archivado, página del avance
+  y formas de compra, sin desborde ni contraste bajo. Build contra la base real: la ficha trae el
+  alt, `og:image:alt` y `twitter:image:alt` "Foto de la obra: Finalización de pared exterior 1";
+  materiales con bloque y acero y la nota.
+- SQL 19 corrido por el usuario: verificado con lecturas, sin "{on" ni "exteroir" en título ni
+  descripción de `casas_venta_avances` ni `avances`.
 
 ### Construir en tu terreno (`v2.1.0`, en `main`, 2026-12-07)
 - Página `/construir` (estática), "Construir en tu terreno" en el menú, "Hermano cercano" y el pie;
