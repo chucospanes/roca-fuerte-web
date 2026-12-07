@@ -30,6 +30,9 @@
 --      se frena (sería la única); nombre repetido, precio fuera de rango y retirar r1 (única de R) se
 --      frenan; precio vacío ("Consultar") se acepta.
 --   8. Registro: las filas esperadas de cada acción, ninguna de los candados.
+-- Roles: `set_config('role', 'authenticated' | 'anon', true)` equivale a SET LOCAL ROLE, y
+-- `set_config('role', 'none', true)` a RESET ROLE (vuelve al rol del editor SQL). Las tablas sin
+-- SELECT para authenticated (registro_admin) se leen SIEMPRE después de volver al rol del editor.
 -- Después de correrla se puede confirmar con lecturas que no quedó nada:
 --   select count(*) from public.casas_venta where slug like 'prueba-017-%';  -- 0
 
@@ -179,17 +182,23 @@ begin
                    and video_url = 'https://youtu.be/abc123') then
     raise exception 'FALLA 3: el avance y su copia pública no quedaron iguales';
   end if;
+  -- registro_admin no tiene SELECT para authenticated (009, a propósito): se lee como el rol del
+  -- editor SQL y se vuelve a authenticated para seguir llamando a las funciones.
+  perform set_config('role', 'none', true);
   if not exists (select 1 from public.registro_admin where accion = 'editar_avance' and user_id = usuario_a
                    and detalle->'antes'->>'titulo' = 'Titulo con erorr'
                    and detalle->'despues'->>'titulo' = 'Título corregido') then
     raise exception 'FALLA 3: el registro no guardó el antes y el después';
   end if;
   select count(*) into registros from public.registro_admin where user_id = usuario_a;
+  perform set_config('role', 'authenticated', true);
   select * into fila from public.admin_editar_avance(a1, '2026-12-05', '  Título corregido ',
     'Texto corregido', 'https://youtu.be/abc123', 1::smallint);
   if fila.cambio then raise exception 'FALLA 3: sin cambios reales informó cambio = true'; end if;
+  perform set_config('role', 'none', true);
   select count(*) into n from public.registro_admin where user_id = usuario_a;
   if n <> registros then raise exception 'FALLA 3: sin cambios reales escribió en el registro'; end if;
+  perform set_config('role', 'authenticated', true);
 
   -- 4. Candados de editar
   for caso in
