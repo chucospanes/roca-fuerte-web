@@ -13,6 +13,7 @@ export const portada = {
     proyectos: "Proyectos",
     calidad: "Calidad comprobable",
     proceso: "Cómo trabajamos",
+    construir: "Construir en tu terreno",
     hermano: "Hermano cercano",
     portal: "Portal de clientes",
     whatsapp: "WhatsApp",
@@ -139,6 +140,7 @@ export const portada = {
     contacto: "Contacto",
     enlaces: {
       casas: "Casas en venta",
+      construir: "Construir en tu terreno",
       inversionistas: "Para inversionistas",
       preguntas: "Preguntas frecuentes",
       privacidad: "Aviso de privacidad",

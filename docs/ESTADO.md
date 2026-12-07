@@ -3,8 +3,8 @@
 > Documento vivo. Claude Code lo actualiza al terminar cada tarea o fase.
 > Mantenerlo corto: solo el presente. La historia vive en git y en DECISIONES.md.
 
-**Última actualización:** 2026-11-23
-**Versión:** v2.0.0 en `main`, desplegada y verificada en el dominio (rediseño de la portada); repositorio público en GitHub desde el 2026-11-23. v1.9.1: Next.js 16.4.6 (corrige dos avisos de seguridad); v1.9.0: foto de la tarjeta elegida desde un avance en `/admin` (migración 015); v1.8.1: área construida 47.50 m² (con el corredor techado) fuera de los titulares; v1.8.0: precio por modalidad de venta ($69,000 y $85,000), ilustración en la pantalla 3 del hero, fachada sin bloque visto; antes: foto de los bastones en el hero, sección "Hermano cercano" (salvadoreños en el exterior), casas vendidas ocultas, Diario de obra y panel `/admin`; desplegado en el dominio, sin lanzar (noindex); portal de clientes encendido
+**Última actualización:** 2026-12-07
+**Versión:** v2.1.0 en la rama `feat/construir-terreno`, **esperando la migración 016 y el renombre del plan** (página `/construir`); v2.0.0 en `main`, desplegada y verificada en el dominio (rediseño de la portada); repositorio público en GitHub desde el 2026-11-23. v1.9.1: Next.js 16.4.6 (corrige dos avisos de seguridad); v1.9.0: foto de la tarjeta elegida desde un avance en `/admin` (migración 015); v1.8.1: área construida 47.50 m² (con el corredor techado) fuera de los titulares; v1.8.0: precio por modalidad de venta ($69,000 y $85,000), ilustración en la pantalla 3 del hero, fachada sin bloque visto; antes: foto de los bastones en el hero, sección "Hermano cercano" (salvadoreños en el exterior), casas vendidas ocultas, Diario de obra y panel `/admin`; desplegado en el dominio, sin lanzar (noindex); portal de clientes encendido
 
 ## Fase actual
 **Fases 6 y 7 cerradas en `v1.0.0` (2026-10-31): el sitio está desplegado en
@@ -12,6 +12,22 @@ https://constructorarocafuerte.com, sin lanzar.** `site.lanzado` apagado (todo c
 `noindex`), acceso premium apagado y portal de clientes encendido (`site.portalClientes` es
 la constante `true`; la variable `NEXT_PUBLIC_PORTAL_CLIENTES` ya no existe y se puede
 quitar de `.env.local`). Lo que falta para lanzar está en "Siguiente".
+
+### Construir en tu terreno (`v2.1.0`, rama `feat/construir-terreno`, 2026-12-07)
+- Página `/construir` (estática), "Construir en tu terreno" en el menú, "Hermano cercano" y el pie;
+  "Construir a pedido" de Quiénes somos lleva a `/construir` y sigue contando `construir`/`precios`.
+  Ver DECISIONES.md (2026-12-07).
+- **Bloqueos antes de desplegar (los resuelve el usuario):**
+  1. **Migración `016_clics_construir.sql`** (ubicación `construir`): sin ella, los clics de los
+     botones de WhatsApp de `/construir` no se guardan (la base los rechaza; WhatsApp sí abre).
+  2. **Renombre del plan:** `C:\Proyectos\roca-fuerte-sql\16-renombrar-plan-5x20.sql` (UPDATE con
+     candados). Verificado con lecturas antes del cambio: la modalidad 1 se llama "Casa con lote
+     propio" ($69,000).
+- Probado: lint, typecheck y build; capturas a 390 y 1440 px de `/construir` y la portada: 200, sin
+  desborde, sin texto cortado ni contraste bajo; mensaje de WhatsApp completo y bien codificado;
+  `/construir`, la ficha y el sitemap responden 200; menú en línea cabe a 1280 px.
+- Dato a corregir en la base (no es del código): el avance publicado "Finalizaci{on de parede
+  exterior 1" tiene un error de tipeo en el título.
 
 ### Rediseño de la portada (`v2.0.0`, en `main`, 2026-11-23)
 - Brief aprobado: `docs/REDISENO_PORTADA.md`; decisiones en DECISIONES.md (2026-11-23). Portada,

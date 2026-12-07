@@ -22,6 +22,7 @@ export async function Encabezado() {
     { href: proyecto ? "/#proyectos" : "/casas", texto: menu.proyectos },
     { href: "/#calidad", texto: menu.calidad },
     { href: "/#proceso", texto: menu.proceso },
+    { href: "/construir", texto: menu.construir },
     { href: "/#hermano", texto: menu.hermano },
     ...(site.portalClientes ? [{ href: "/portal", texto: menu.portal, secundario: true }] : []),
   ];

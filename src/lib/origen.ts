@@ -32,9 +32,11 @@ if(n)localStorage.setItem(k,JSON.stringify(o));
 
 /**
  * Script de los botones de venta (también en línea, para que funcione aunque React no haya
- * cargado). Al tocar un enlace `a[data-venta]` que abre WhatsApp (`https://wa.me/`):
- * 1. Si hay UTM de primer contacto, agrega al final del mensaje una referencia corta,
- *    por ejemplo "(Ref: tiktok · video12)". Sin UTM, no agrega nada.
+ * cargado). Al tocar un enlace `a[data-venta]`:
+ * 1. Si abre WhatsApp (`https://wa.me/`) y hay UTM de primer contacto, agrega al final del
+ *    mensaje una referencia corta, por ejemplo "(Ref: tiktok · video12)". Sin UTM, no agrega nada.
+ *    Un enlace interno con `data-venta` (desde v2.1.0, "Construir a pedido" → /construir) se
+ *    cuenta igual, sin tocar su destino.
  * 2. Envía el clic con `sendBeacon` a `/api/clic`: botón, ubicación, casa (`data-casa`, solo
  *    en el botón de una casa del catálogo) y su modalidad (`data-modalidad`, solo en el botón de
  *    una modalidad), UTM y solo el dominio del referrer. Sin datos
@@ -47,10 +49,9 @@ document.addEventListener("click",function(ev){
   var a=ev.target&&ev.target.closest?ev.target.closest("a[data-venta]"):null;
   if(!a)return;
   var href=a.getAttribute("href")||"";
-  if(href.indexOf("https://wa.me/")!==0)return;
   var o=leer();
   var partes=[limpio(o.utm_source),limpio(o.utm_campaign)].filter(Boolean);
-  if(partes.length&&!a.getAttribute("data-ref")){
+  if(href.indexOf("https://wa.me/")===0&&partes.length&&!a.getAttribute("data-ref")){
     var ref="(Ref: "+partes.join(" · ")+")";
     var sep=href.indexOf("?text=")<0?"?text=":(/%20$/.test(href)?"":"%20");
     href+=sep+encodeURIComponent(ref);

@@ -1,6 +1,7 @@
 import { BotonWhatsApp } from "@/components/BotonWhatsApp";
 import { site } from "@/config/site";
 import { portada } from "@/content/portada";
+import { Boton } from "@/components/ui";
 import { SeccionPortada } from "./ui";
 
 const tarjeta = "aparecer flex flex-col rounded-sm p-7 sm:p-10";
@@ -24,7 +25,7 @@ function TituloTarjeta({ numero, titulo }: { numero?: string; titulo: string }) 
 
 /**
  * Quiénes somos (5.4): desarrolladores y constructores. La tarjeta 02 lleva las condiciones del
- * terreno y "Construir a pedido" (`construir`/`precios`), que antes estaban en Precios. Sin casa
+ * terreno y "Construir a pedido", que lleva a /construir y cuenta como `construir`/`precios`. Sin casa
  * disponible, se suma la tarjeta de comprar (`comprar`/`precios`), la regla de antes (decisión
  * del usuario, 2026-11-23).
  */
@@ -62,9 +63,15 @@ export function QuienesSomos({ conProyecto }: { conProyecto: boolean }) {
           </ul>
           <p className="mt-8 border-t border-line pt-5 text-lg font-bold">{constructores.remate}</p>
           <div className="mt-auto pt-6">
-            <BotonWhatsApp opcion="construir" ubicacion="precios" variante="secundario" className="w-full sm:w-auto">
+            {/* Lleva a /construir; el clic se sigue contando como construir/precios (v2.1.0) */}
+            <Boton
+              href="/construir"
+              variante="secundario"
+              className="w-full sm:w-auto"
+              datos={{ "data-venta": "construir", "data-ubicacion": "precios" }}
+            >
               Construir a pedido
-            </BotonWhatsApp>
+            </Boton>
           </div>
         </li>
 

@@ -15,5 +15,6 @@ export const hermanos = {
     { dato: "Pagos", valor: "Por etapas" },
   ],
   boton: "Hablemos por WhatsApp",
+  construir: "Construir en tu terreno",
   mensaje: "Hola, vivo fuera de El Salvador y quiero información para tener mi casa.",
 };

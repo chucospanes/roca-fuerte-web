@@ -980,3 +980,32 @@ portada (v2.0.0)": las secciones que ya existían dejan de ir después de "Herma
   encendido): al encender el acceso premium hay que darle un lugar nuevo.
 - **Celular (menos de 768 px):** el Diario de obra pasa a una fila que se desliza (scroll-snap, una
   foto y parte de la siguiente, solo CSS) y "Así trabajamos" a una cuadrícula de 2 × 2.
+
+## 2026-12-07 — Página `/construir`: construir en el terreno del cliente (v2.1.0)
+Decisión del usuario, en la rama `feat/construir-terreno`. Contenido y una página nueva; no cambia
+la funcionalidad existente.
+- **`/construir`**, con el sistema visual de la portada v2.0.0: hero ("Construimos en tu terreno."),
+  qué necesitamos para cotizar, cómo funciona (5 pasos), modelo base Casa Esparta, cómo cobramos
+  (con las condiciones del terreno, que siguen también en la portada), ¿dónde construimos? y
+  preguntas frecuentes. Estática (no lee la base). Promesa nueva: **cotización en 48 horas** con los
+  datos completos del terreno.
+- **Textos reutilizados, no inventados:** el plazo de obra es el texto exacto de la pregunta
+  frecuente ("Entre 60 y 90 días de obra, una vez aprobados los permisos…"), y las respuestas de
+  pago desde el exterior y de permisos son las del FAQ de la portada (una sola fuente en
+  `content/landing.ts`). El área (47.5 m²) sale de `esparta.ts`.
+- **WhatsApp:** todos los botones de `/construir` con opción `construir`, ubicación nueva
+  `construir` (migración 016, la aplica el usuario) y el mensaje "Hola, quiero construir en mi
+  terreno. Les comparto: ubicación, medidas, foto de la escritura, fotos del terreno, si tiene agua
+  y luz, y qué me gustaría construir." Ninguna ubicación existente describía esta página; se
+  descartó reusar `contacto` (ya sin uso) para no mezclarla con los clics de la sección Contacto.
+- **"Construir a pedido" de Quiénes somos** lleva a `/construir` en vez de abrir WhatsApp y sigue
+  contando como `construir`/`precios`: el script de clics ahora cuenta también un enlace interno
+  con `data-venta` (sin tocar su destino); la referencia de campaña solo se agrega a los de WhatsApp.
+- "Construir en tu terreno" (`/construir`) en el menú (después de "Cómo trabajamos"), en "Hermano
+  cercano" (enlace secundario, sin conteo) y en el pie. `/construir` entra en el sitemap (solo con
+  el sitio lanzado).
+- **El plan "Casa con lote propio" pasa a "Casa con lote de 5 × 20"** (mismo precio y datos). El
+  nombre vive en la base (`casas_venta_modalidades`), así que el cambio es un UPDATE que corre el
+  usuario (`C:\Proyectos\roca-fuerte-sql\16-renombrar-plan-5x20.sql`, con candados); en el repo
+  cambian el ejemplo de la guía de casas y los datos de la prueba 013. La entrada del 2026-11-12
+  conserva el nombre viejo (registro histórico).

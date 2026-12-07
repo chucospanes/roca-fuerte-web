@@ -68,7 +68,7 @@ begin
   insert into public.casas_venta_modalidades
     (id, casa_id, orden, nombre, lote_frente_m, lote_fondo_m, estacionamientos, precio_usd, detalles, nota, disponible)
   values
-    (mod_p1, casa_p, 1, 'Casa con lote propio', 5, 20, 1, 69000, '{}',
+    (mod_p1, casa_p, 1, 'Casa con lote de 5 × 20', 5, 20, 1, 69000, '{}',
      'Lote de 5 × 20 m sujeto a segregación en trámite', true),
     (mod_p2, casa_p, 2, 'Casa con lote completo', 10, 20, 2, 85000,
      '{"Espacio para ampliar o para un jardín más grande"}', null, true),
@@ -180,7 +180,7 @@ begin
   exception when foreign_key_violation then null;
   end;
 
-  select count(*) into n from public.clics_venta_resumen where casa = 'prueba-013-p' and modalidad = 'Casa con lote propio';
+  select count(*) into n from public.clics_venta_resumen where casa = 'prueba-013-p' and modalidad = 'Casa con lote de 5 × 20';
   if n <> 1 then raise exception 'FALLA clics: la vista no trae la modalidad'; end if;
 
   delete from public.casas_venta_modalidades where id = mod_p1;

@@ -563,7 +563,7 @@ datos as materialized (
 ),
 modalidades (orden, nombre, lote_frente_m, lote_fondo_m, estacionamientos, precio_usd, detalles, nota) as materialized (
   values
-    ('<1>'::smallint, '<Casa con lote propio>'::text, '<5>'::numeric, '<20>'::numeric, '<1>'::smallint, '<69000>'::integer, '{}'::text[], '<Nota pequeña>'::text),
+    ('<1>'::smallint, '<Casa con lote de 5 × 20>'::text, '<5>'::numeric, '<20>'::numeric, '<1>'::smallint, '<69000>'::integer, '{}'::text[], '<Nota pequeña>'::text),
     ('<2>',           '<Casa con lote completo>',     '<10>',         '<20>',          '<2>',           '<85000>',          array['<Espacio para ampliar>'], null)
 ),
 -- ===== Debajo de esta línea no se edita nada =====

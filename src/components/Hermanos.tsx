@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { hermanos } from "@/content/hermanos";
 import { BotonWhatsApp } from "./BotonWhatsApp";
+import { Boton } from "./ui";
 import { MapaHermanos, POSICION_EL_SALVADOR } from "./MapaHermanos";
 import { Etiqueta, SeccionPortada } from "./portada/ui";
 
@@ -47,14 +48,15 @@ export function Hermanos() {
               </div>
             ))}
           </dl>
-          <BotonWhatsApp
-            opcion="general"
-            ubicacion="hermanos"
-            mensaje={hermanos.mensaje}
-            className="mt-8 w-full sm:w-auto"
-          >
-            {hermanos.boton}
-          </BotonWhatsApp>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <BotonWhatsApp opcion="general" ubicacion="hermanos" mensaje={hermanos.mensaje}>
+              {hermanos.boton}
+            </BotonWhatsApp>
+            {/* Enlace secundario, sin conteo: lleva a la página de construir en tu terreno */}
+            <Boton href="/construir" variante="secundario">
+              {hermanos.construir}
+            </Boton>
+          </div>
         </div>
       </div>
     </SeccionPortada>

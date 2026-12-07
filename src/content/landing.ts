@@ -11,6 +11,15 @@ import { site, type Pendiente } from "@/config/site";
  */
 export const textoPermisos = `${site.marca} tramita los permisos de construcción y la segregación ante OPAMSS y CNR, y subcontrata los servicios que requieren licencia profesional.`;
 
+/**
+ * Respuestas que se repiten literalmente en el FAQ de la portada y en el de /construir (una sola
+ * fuente para que no se contradigan).
+ */
+export const respuestaExterior =
+  "Puedes comprar sin viajar. Firmas el contrato mediante un poder a una persona de tu confianza, otorgado ante notario o en un consulado salvadoreño. Los pagos se hacen por transferencia bancaria y sigues el avance de tu casa desde el portal privado, estés donde estés.";
+export const respuestaPlazo =
+  "Entre 60 y 90 días de obra, una vez aprobados los permisos. El plazo puede variar por el clima, el terreno o los acabados elegidos, y el plazo exacto queda fijado en el contrato.";
+
 /** Punto numerado (`PuntosNumerados`): hoy solo los de `calidadConIngeniero`, sin mostrarse. */
 export type Punto = {
   titulo: string;
@@ -58,13 +67,11 @@ export const preguntas: Pregunta[] = [
   },
   {
     pregunta: "Vivo fuera de El Salvador, ¿cómo funciona el proceso?",
-    respuesta:
-      "Puedes comprar sin viajar. Firmas el contrato mediante un poder a una persona de tu confianza, otorgado ante notario o en un consulado salvadoreño. Los pagos se hacen por transferencia bancaria y sigues el avance de tu casa desde el portal privado, estés donde estés.",
+    respuesta: respuestaExterior,
   },
   {
     pregunta: "¿Cuánto tiempo tarda la construcción?",
-    respuesta:
-      "Entre 60 y 90 días de obra, una vez aprobados los permisos. El plazo puede variar por el clima, el terreno o los acabados elegidos, y el plazo exacto queda fijado en el contrato.",
+    respuesta: respuestaPlazo,
   },
   { pregunta: "¿Quién se encarga de los permisos de construcción?", respuesta: textoPermisos },
 ];

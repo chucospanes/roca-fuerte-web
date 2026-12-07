@@ -83,6 +83,11 @@ export function Pie() {
                 </Link>
               </li>
               <li>
+                <Link href="/construir" className={enlace}>
+                  {pie.enlaces.construir}
+                </Link>
+              </li>
+              <li>
                 <Link href="/inversionistas" className={enlace}>
                   {pie.enlaces.inversionistas}
                 </Link>
