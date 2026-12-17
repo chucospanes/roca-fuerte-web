@@ -79,6 +79,15 @@ export function resumenCasa(c: { planta_esparta: boolean; modalidades: { lote_m2
   return [c.planta_esparta ? "Una planta" : null, terreno].filter((x): x is string => x !== null);
 }
 
+/**
+ * El terreno dentro de una frase (metadata y schema.org), con la misma regla que `resumenCasa`:
+ * un solo lote, "en terreno de 200 m²"; lotes distintos, "en terreno desde 100 m²".
+ */
+export function terrenoEnFrase(lotesM2: number[]): string {
+  const lotes = [...new Set(lotesM2)];
+  return `en terreno ${lotes.length > 1 ? "desde" : "de"} ${metros(Math.min(...lotes))} m²`;
+}
+
 /** Lote de una modalidad: "5.00 × 20.00 m (100.00 m²)". */
 export function textoLote(m: { lote_frente_m: number; lote_fondo_m: number; lote_m2: number }): string {
   return `${m.lote_frente_m.toFixed(2)} × ${m.lote_fondo_m.toFixed(2)} m (${m.lote_m2.toFixed(2)} m²)`;

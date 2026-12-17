@@ -1050,3 +1050,9 @@ la opción de 5 × 20 desaparece (reemplaza el lote de 5 × 20 del 2026-10-29 y 
   nota "Plano referencial, no de obra": se queda el aviso común.
 - **Ventanas de fachada:** 1.50 × 1.10 m en sala y Dormitorio 1 (planta para obra); la elevación
   publicada todavía dibuja otras medidas y no se cambia por ahora.
+- **Ajustes (v2.2.1):** sale la fila "Alero / cumbrera" de la ficha (la altura del techo a un agua no
+  está medida). La metadata y schema.org de la portada toman el terreno de las modalidades
+  disponibles con la regla de la portada: un solo lote, "en terreno de 200 m²"; varios, "desde".
+  El cambio de modalidades lo hace el usuario: Parte A del SQL 20 (renombra la de 10 × 20) y retiro
+  de la de 5 × 20 desde `/admin`; la fachada y la nota 9 de la planta para obra llegan corregidas
+  en otra ronda.

@@ -83,10 +83,6 @@ export function LaCasa() {
             <dd>
               {esparta.techo.cubierta}
             </dd>
-            <dt className="text-ink-muted">Alero / cumbrera</dt>
-            <dd>
-              {m(esparta.techo.aleroM)} / {m(esparta.techo.cumbreraM)}
-            </dd>
             <dt className="text-ink-muted">Pretil de fachada</dt>
             <dd>
               {m(esparta.pretil.altoM)} (hasta {m(esparta.pretil.hastaM)})

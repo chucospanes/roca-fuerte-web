@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Source_Sans_3 } from "next/font/google";
 import { site } from "@/config/site";
+import { terrenoEnFrase } from "@/content/casas";
 import { esparta } from "@/content/esparta";
 import { SCRIPT_CAPTURA_ORIGEN, SCRIPT_CLICS_VENTA } from "@/lib/origen";
+import { lotesDelProyecto } from "@/lib/portada";
 import "./globals.css";
 
 // "optional": si Archivo no llega en los primeros ~100 ms, esa visita se queda con la fuente
@@ -22,29 +24,32 @@ const texto = Source_Sans_3({
   subsets: ["latin"],
 });
 
-// Sin el área construida: abre con la casa de una planta y el terreno (ver DECISIONES.md, 2026-11-12)
-const descripcion = `${site.modelo}: casa de una planta con ${esparta.dormitorios} dormitorios, en terreno desde ${esparta.lote.frenteM * esparta.lote.fondoM} m². Construcción documentada etapa por etapa, en ${site.pais}.`;
-
+// Sin el área construida: abre con la casa de una planta y el terreno (ver DECISIONES.md, 2026-11-12).
+// El terreno sale de las modalidades disponibles del proyecto actual, con la regla de la portada:
+// un solo lote, "de 200 m²"; varios, "desde" (lectura en caché, la misma de la portada).
 // La imagen para compartir la genera `opengraph-image.tsx` (fachada + modelo + marca).
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: `${site.modelo} · ${site.marca}`,
-  description: descripcion,
-  alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    locale: "es_SV",
-    siteName: site.marca,
-    url: "/",
+export async function generateMetadata(): Promise<Metadata> {
+  const descripcion = `${site.modelo}: casa de una planta con ${esparta.dormitorios} dormitorios, ${terrenoEnFrase(await lotesDelProyecto())}. Construcción documentada etapa por etapa, en ${site.pais}.`;
+  return {
+    metadataBase: new URL(site.url),
     title: `${site.modelo} · ${site.marca}`,
     description: descripcion,
-  },
-  twitter: { card: "summary_large_image" },
-  // Interruptor de lanzamiento (site.lanzado): apagado, ninguna página se indexa. Una página
-  // que defina su propio `robots` reemplaza este valor (la ficha premium ya lleva noindex);
-  // el encabezado X-Robots-Tag de next.config.ts cubre todas las rutas de todos modos.
-  ...(site.lanzado ? {} : { robots: { index: false, follow: false } }),
-};
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      locale: "es_SV",
+      siteName: site.marca,
+      url: "/",
+      title: `${site.modelo} · ${site.marca}`,
+      description: descripcion,
+    },
+    twitter: { card: "summary_large_image" },
+    // Interruptor de lanzamiento (site.lanzado): apagado, ninguna página se indexa. Una página
+    // que defina su propio `robots` reemplaza este valor (la ficha premium ya lleva noindex);
+    // el encabezado X-Robots-Tag de next.config.ts cubre todas las rutas de todos modos.
+    ...(site.lanzado ? {} : { robots: { index: false, follow: false } }),
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#1c1e1f",
