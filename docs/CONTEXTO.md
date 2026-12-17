@@ -36,54 +36,60 @@ obras: etapas, avances con fotos (y video cuando lo hay), materiales, documentos
 Honesto, directo, sin exageraciones de marketing. Español salvadoreño neutro.
 El tráfico llega casi todo desde el celular (TikTok, Instagram, Facebook, YouTube).
 
-## Casa Modelo Esparta (datos del plano en lote y la fachada con pretil)
-- **Lote del modelo: 5.00 × 20.00 m.** El terreno de San José Villanueva hoy es **un solo
-  inmueble de 10 × 20 m** en el CNR; la segregación en dos lotes de 5 × 20 m está en trámite
-  y debe quedar inscrita antes de escriturar una casa con lote de 5 × 20 m. Esa casa se vende
-  en dos modalidades: con lote de 5 × 20 m ($69,000, "sujeto a segregación en trámite") o
-  con el terreno completo de 10 × 20 m ($85,000, se vende tal cual). De la calle al fondo: estacionamiento 5.00 m (carro
-  de 4.50 × 1.80 m), jardín 3.50 m (con jardinera y paso peatonal al corredor de entrada),
-  casa 9.50 m y patio trasero 2.00 m (tendedero). Retiros por confirmar con OPAMSS o la
+## Casa Modelo Esparta (datos de la planta para obra, el plano de conjunto y el frente)
+- **Lote: 10.00 × 20.00 m, en dos niveles** (plano de conjunto A-04 rev. 7, preliminar). Desde
+  el 2026-12-17 la casa de San José Villanueva **solo se vende con el lote completo de
+  10 × 20 m**; la opción con lote de 5 × 20 m desaparece (los datos de venta viven en la base,
+  `casas_venta_modalidades`, y los cambia el usuario). De la calle al fondo: cochera de 5.00 m a
+  nivel de calle (2 vehículos), muro de contención de 0.25 m (1.50 m de alto), jardín de 5.25 m
+  y casa de 9.50 m pegada al fondo, los dos en el nivel alto (+1.50 m; piso de la casa +1.62).
+  Escalera de 9 contrahuellas frente a la puerta peatonal. La casa ocupa 5 m del frente; al lado
+  quedan 5.00 m de lote libre para jardín o ampliación. Retiros por confirmar con OPAMSS o la
   alcaldía.
+- **Frente sin muro** (plano del frente A-03-F rev. 5, preliminar): 3 columnas de 0.30 m,
+  portón corredizo de 7.85 m (2 hojas de 4.00 m) en riel superior y puerta peatonal de 0.95 m
+  entre las columnas 2 y 3.
 - Una planta en forma de L. Bloque de concreto: muros exteriores 0.15 m, interiores 0.10 m.
 - Cuerpo principal 8.00 × 5.00 m + extensión de sala de 1.50 × 2.40 m.
 - **Casa entre colindancias, sin retiro lateral:** los muros laterales no tienen ventanas
   ni aleros.
-- **Techo:** lámina a dos aguas, cumbrera paralela a la fachada, pendiente 15 % (verificar
-  el mínimo con la ficha del fabricante). El agua cae al frente, a un canal detrás del
-  pretil que desagua al jardín con gárgolas o bajantes, y al patio del fondo. Alero a
-  2.60 m, cumbrera a 3.31 m (sobre el nivel de piso terminado).
-- **Fachada con pretil de 0.60 m** (el muro del frente llega a 3.20 m): con la casa a
-  8.50 m de la calle, oculta el techo desde la acera. El canal tras el pretil es el punto
-  delicado (impermeabilizar, darle pendiente y dejar rebosadero). Acabados: paredes
-  repelladas y pintadas, terracota en la sala y gris cálido en el corredor (**sin bloque
-  visto**), pretil sobre el corredor en tono claro, marcos claros en las ventanas, columna oscura con lámpara, número de casa grande y jardinera baja de bloque.
-  Ventanas al frente: sala 0.80 × 1.10 m y Dormitorio 1 1.20 × 1.10 m, antepecho 1.00 m.
+- **Techo a un agua:** el agua cae del fondo hacia el frente, al jardín (plano de conjunto
+  A-04 rev. 7; pendiente según obra). Ojo: la planta para obra (A-01-O, nota 9) y la fachada
+  publicada todavía dicen "a dos aguas" con cumbrera; el alero (2.60 m) y la cumbrera (3.31 m)
+  son de ese techo y están por actualizar.
+- **Fachada con pretil de 0.60 m** (el muro del frente llega a 3.20 m), que oculta el techo
+  desde la acera. Acabados: paredes repelladas y pintadas, terracota en la sala y gris cálido en
+  el corredor (**sin bloque visto**), pretil sobre el corredor en tono claro, marcos claros en
+  las ventanas, columna oscura con lámpara, número de casa grande y jardinera baja de bloque.
+  **Ventanas de fachada: 1.50 × 1.10 m en la sala y el Dormitorio 1**, antepecho 1.00 m, dintel
+  a 2.10 m (fuente: planta para obra A-01-O). La elevación publicada
+  (`fachada-esparta-v2.png`) todavía dibuja sala 0.80 × 1.10 y Dormitorio 1 1.20 × 1.10.
 - 2 dormitorios de 3.00 × 2.50 m (7.50 m² c/u), con espacio para ropero.
 - 1 baño de 1.50 × 2.50 m (3.75 m²) con ducha, sin tina; extractor y lámina traslúcida
   en el techo.
-- Sala-comedor-cocina-lavado abierta de 9.20 × 2.10 m (19.32 m²), con lámina traslúcida
-  sobre el comedor. Cocina en L: pila y fregadero en el muro del fondo, bajo una ventana
-  de 1.20 m; estufa y refrigeradora en el muro lateral.
+- Sala – comedor – cocina abierta de 9.20 × 2.10 m (19.32 m²), con lámina traslúcida sobre el
+  comedor. Cocina en L: fregadero en el muro del fondo; estufa y refrigeradora en el muro
+  lateral. Sin pila dentro de la casa (el lavado exterior solo aparece en el plano de conjunto,
+  que es preliminar: no se publica como texto).
 - Corredor techado de 2.60 × 1.50 m (3.90 m²) frente al Dormitorio 1, con columna en la
   esquina. La puerta principal da a este corredor, en el costado de la sala (no se ve de
   frente). Por estar techado, **cuenta en el área construida** (no en la útil).
 - **Área construida: 47.50 m² (9.50 × 5.00 m, con el corredor techado). Área útil interior:
-  38.07 m² (sin el corredor).** El estacionamiento no cuenta como área construida. (Hasta el
+  38.07 m² (sin el corredor).** La cochera no cuenta como área construida. (Hasta el
   2026-11-12 se publicaba 43.60 m², sin el corredor.) **El área no es protagonista:** solo va en
   "La casa", la ficha de cada casa, el área premium y el plano; en titulares y tarjetas va
-  "Una planta" y el terreno ("Desde 100 m² de terreno").
+  "Una planta" y el terreno.
 - Modelo económico: sin tina, jacuzzi, lavadora ni secadora.
-- Plano de la casa (lámina A-01, v5, con notas generales y el corredor en el cuadro de áreas):
-  `assets/plano-casa-esparta-v5.pdf` (PNG a resolución media, 1800 px, generado del PDF, en
-  `public/plano-casa-esparta-v5-1800.png`; la alta resolución es solo el PDF de la ficha
-  premium).
-  Plano del lote (v2, con 47.50 m²): `assets/plano-esparta-v2.pdf` (PNG en
-  `public/plano-esparta-v2.png`). Fachada:
-  `assets/fachada-esparta.pdf` (PNG en `public/fachada-esparta-v2.png`, generado del PDF;
-  la imagen al compartir es un recorte, `assets/og-fachada-v2.png`). Ambos son
-  referenciales; requieren firma de arquitecto o ingeniero antes de construir. Si cambian,
-  usar un nombre de archivo nuevo (la caché de `next/image` va por URL).
+- Planos (2026-12-17): planta para obra A-01-O (`assets/plano-casa-esparta-obra.pdf`), plano de
+  conjunto A-04 rev. 7 (`assets/plano-conjunto-esparta-a04-r7.pdf`) y plano del frente A-03-F
+  rev. 5 (`assets/plano-frente-esparta-a03f-r5.pdf`). En la web, copias de 1800 px generadas de
+  los PNG originales (`public/plano-casa-esparta-obra-1800.png`, protegida;
+  `public/plano-conjunto-esparta-a04-r7-1800.png` y `public/plano-frente-esparta-a03f-r5-1800.png`);
+  la alta resolución es solo el PDF de la ficha premium. Fachada: `assets/fachada-esparta.pdf`
+  (PNG en `public/fachada-esparta-v2.png`; la imagen al compartir es un recorte,
+  `assets/og-fachada-v2.png`). Todos son referenciales; requieren firma de arquitecto o
+  ingeniero antes de construir. Si cambian, usar un nombre de archivo nuevo (la caché de
+  `next/image` va por URL).
 
 ## Pendientes del negocio (no inventar)
 - Búsqueda de marca "Roca Fuerte" en el CNR (clases 36, 37 y 19). Existe la sociedad

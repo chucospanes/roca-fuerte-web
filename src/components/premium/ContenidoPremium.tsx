@@ -42,8 +42,9 @@ function ListaDesglose({ titulo, desglose }: { titulo: string; desglose: Desglos
 }
 
 const DESCARGAS = [
-  { href: "/descargas/plano-casa-esparta-v5.pdf", titulo: "Plano de la casa", detalle: "Planta con medidas y áreas" },
-  { href: "/descargas/plano-esparta-v2.pdf", titulo: "Plano del lote", detalle: "Estacionamiento, jardín, casa y patio" },
+  { href: "/descargas/plano-casa-esparta-obra.pdf", titulo: "Plano de la casa", detalle: "Planta con medidas y áreas" },
+  { href: "/descargas/plano-conjunto-esparta-a04-r7.pdf", titulo: "Plano del lote", detalle: "Cochera, jardín, casa y lote libre" },
+  { href: "/descargas/plano-frente-esparta-a03f-r5.pdf", titulo: "Plano del frente", detalle: "Columnas, portón corredizo y puerta peatonal" },
   { href: "/descargas/fachada-esparta.pdf", titulo: "Fachada principal", detalle: "Vista desde la calle, con alturas" },
 ];
 
