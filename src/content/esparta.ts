@@ -1,9 +1,10 @@
 /**
  * Contenido de la Casa Modelo Esparta.
  *
- * Fuente: planta de la casa, planta en lote de 5 × 20 m y fachada con pretil
- * (`assets/plano-casa-esparta-v5.pdf`, `assets/plano-esparta-v2.pdf`, `assets/fachada-esparta.pdf`)
- * y `docs/CONTEXTO.md`.
+ * Fuente: planta para obra (lámina A-01-O), plano de conjunto en lote de 10 × 20 m (A-04 rev. 7),
+ * plano del frente (A-03-F rev. 5) y fachada con pretil (`assets/plano-casa-esparta-obra.pdf`,
+ * `assets/plano-conjunto-esparta-a04-r7.pdf`, `assets/plano-frente-esparta-a03f-r5.pdf`,
+ * `assets/fachada-esparta.pdf`) y `docs/CONTEXTO.md`.
  * Las especificaciones de materiales son PENDIENTE hasta que el constructor las confirme.
  */
 
@@ -35,12 +36,12 @@ export type Desglose = string[] | Pendiente;
 
 export const esparta = {
   nombre: "Casa Modelo Esparta",
-  version: "Planta en lote de 5 × 20 m y fachada con pretil",
+  version: "Planta en lote de 10 × 20 m y fachada con pretil",
   /** Lo que va en titulares y resúmenes en vez del área construida (ver DECISIONES.md, 2026-11-12). */
   destacados: {
     plantas: "Una planta",
-    /** "Desde 100 m² de terreno": el lote del modelo (5 × 20 m), el más chico en venta. */
-    terreno: "Desde 100 m² de terreno",
+    /** El lote del modelo (10 × 20 m): desde el 2026-12-17 solo se vende con el lote completo. */
+    terreno: "200 m² de terreno",
   },
   resumen: "Casa de una planta en forma de L, 2 dormitorios y 1 baño.",
   dormitorios: 2,
@@ -70,19 +71,21 @@ export const esparta = {
   },
 
   /**
-   * Lote real de la casa, del frente (calle) al fondo. Las franjas suman 20.00 m.
-   * Sale de segregar un terreno de 10 × 20 m en dos lotes de 5 × 20 m, en trámite (ver
-   * docs/CONTEXTO.md). Su área (100 m²) es el "desde … m² de terreno" de los titulares.
+   * Lote de la casa, del frente (calle) al fondo, según el plano de conjunto A-04 rev. 7: dos
+   * niveles, cochera a nivel de calle y jardín y casa a +1.50 m. Las franjas suman 20.00 m. Desde
+   * el 2026-12-17 la casa solo se vende con el lote completo de 10 × 20 m (ver DECISIONES.md).
    */
   lote: {
-    frenteM: 5,
+    frenteM: 10,
     fondoM: 20,
     franjas: [
-      { nombre: "Estacionamiento", fondoM: 5 },
-      { nombre: "Jardín", fondoM: 3.5 },
+      { nombre: "Cochera a nivel de calle", fondoM: 5 },
+      { nombre: "Muro de contención", fondoM: 0.25 },
+      { nombre: "Jardín (+1.50 m)", fondoM: 5.25 },
       { nombre: "Casa", fondoM: 9.5 },
-      { nombre: "Patio", fondoM: 2 },
     ],
+    /** Va fuera de las franjas: la casa ocupa 5 m del frente de 10 m. */
+    loteLibre: "Al lado de la casa: 5.00 m de lote libre para jardín o ampliación.",
   },
 
   /** Sin retiro lateral: los terrenos vecinos son de terceros (ver DECISIONES.md). */
@@ -90,10 +93,10 @@ export const esparta = {
 
   techo: {
     /** Sin porcentaje de pendiente en el sitio (decisión del 2026-11-04). */
-    cubierta: "Techo de lámina a dos aguas",
+    cubierta: "Techo de lámina a un agua",
     cumbrera: "Paralela a la fachada",
-    desague:
-      "El agua cae al frente, a un canal detrás del pretil que desagua hacia el jardín, y al patio del fondo; nunca hacia los vecinos.",
+    /** Plano de conjunto A-04 rev. 7 (decisión del 2026-12-17). */
+    desague: "Techo a un agua: el agua cae del fondo hacia el frente, al jardín.",
     /** Alturas sobre el nivel de piso terminado. */
     aleroM: 2.6,
     cumbreraM: 3.31,
@@ -143,12 +146,12 @@ export const esparta = {
       notas: ["Con ducha, sin tina.", "Extractor y lámina traslúcida en el techo."],
     },
     {
-      nombre: "Sala, comedor, cocina y lavado",
+      nombre: "Sala – comedor – cocina",
       medidas: "9.20 × 2.10 m",
       areaM2: 19.32,
       notas: [
         "Espacio abierto, con lámina traslúcida sobre el comedor.",
-        "Cocina en L: pila y fregadero en el muro del fondo, bajo una ventana de 1.20 m; estufa y refrigeradora en el muro lateral.",
+        "Cocina en L: fregadero en el muro del fondo; estufa y refrigeradora en el muro lateral.",
       ],
     },
   ] satisfies Ambiente[],
@@ -157,26 +160,36 @@ export const esparta = {
   noIncluye: ["Tina", "Jacuzzi", "Lavadora", "Secadora"],
 
   /**
-   * Planta de la casa sola (lámina A-01, v4): se lee en el celular. En la web va a resolución
-   * media (1800 px de ancho, reducido del original de 3550 px sin recortar ni cambiar
-   * colores) y protegida; la versión en alta resolución es solo el PDF de la ficha premium.
+   * Los tres planos van en la web a resolución media (1800 px de ancho, reducidos de los PNG
+   * originales sin recortar ni cambiar colores); la alta resolución es solo el PDF de `assets/`.
+   * La planta de la casa va además protegida (decisión del 2026-11-01).
    */
   planoCasa: {
-    src: "/plano-casa-esparta-v5-1800.png",
-    alt: "Plano de la Casa Modelo Esparta, lámina A-01: planta de 9.50 × 5.00 m entre colindancias, con 2 dormitorios de 3.00 × 2.50 m, baño de 1.50 × 2.50 m, sala-comedor-cocina-lavado abierta de 9.20 × 2.10 m y corredor techado de acceso de 2.60 × 1.50 m en la fachada principal. Debajo, cuadro de áreas (38.07 m² útiles interiores, 47.50 m² construidos con el corredor), leyenda y notas generales de construcción.",
+    /** Planta para obra, lámina A-01-O (del PNG de 4000 × 3280). */
+    src: "/plano-casa-esparta-obra-1800.png",
+    alt: "Planta de la Casa Modelo Esparta: 2 dormitorios, baño y sala-comedor-cocina",
     ancho: 1800,
-    alto: 1737,
+    alto: 1476,
     protegida: true,
     texto: "Planta de la casa — distribución y medidas",
   },
 
-  /** Planta en el lote completo: muy ancha, se muestra a todo el ancho en escritorio. */
+  /** Plano de conjunto en el lote de 10 × 20 m, lámina A-04 rev. 7 (del PNG de 4200 × 4160). */
   plano: {
-    src: "/plano-esparta-v2.png",
-    alt: "Plano de la Casa Modelo Esparta en un lote de 5 × 20 m: estacionamiento de 5.00 m, jardín de 3.50 m, casa de 9.50 m entre colindancias y patio de 2.00 m. La casa tiene 2 dormitorios, baño, sala-comedor-cocina-lavado abierta y corredor techado de entrada.",
-    ancho: 4640,
-    alto: 2032,
-    texto: "Planta en el lote — estacionamiento, jardín, casa y patio",
+    src: "/plano-conjunto-esparta-a04-r7-1800.png",
+    alt: "Plano de conjunto de la Casa Modelo Esparta en lote de 10 × 20 m: cochera a nivel de calle, muro de contención, jardín y casa en el nivel alto",
+    ancho: 1800,
+    alto: 1783,
+    texto: "Lote de 10 × 20 m en dos niveles: cochera a nivel de calle; jardín y casa a +1.50 m.",
+  },
+
+  /** Plano del frente del lote, lámina A-03-F rev. 5 (del PNG de 4320 × 3232). */
+  planoFrente: {
+    src: "/plano-frente-esparta-a03f-r5-1800.png",
+    alt: "Plano del frente de la Casa Modelo Esparta: tres columnas, portón corredizo de 2 hojas y puerta peatonal",
+    ancho: 1800,
+    alto: 1347,
+    texto: "Frente: portón corredizo de 7.85 m en riel superior y puerta peatonal entre columnas.",
   },
 
   fachada: {

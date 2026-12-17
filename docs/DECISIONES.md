@@ -1035,3 +1035,24 @@ Solo la P1, ampliada:
   código, no de datos. La ficha premium (apagada) no cambia.
 - Todo con `es_admin()`, candados ALTO, el antes y el después en `registro_admin` y `updateTag` en lo
   que toca la ficha.
+
+## 2026-12-17 — La Esparta se vende solo con el lote de 10 × 20; planos de conjunto, frente y planta para obra
+Decisión del usuario. La casa de San José Villanueva solo se vende con el lote completo de 10 × 20 m;
+la opción de 5 × 20 desaparece (reemplaza el lote de 5 × 20 del 2026-10-29 y la modalidad 1 del
+2026-11-12; los datos de venta los cambia el usuario en la base, sin tocar precios).
+- **Planos:** el plano del lote de 5 × 20 (v2) pasa al plano de conjunto A-04 rev. 7 (dos niveles:
+  cochera a nivel de calle, muro de contención, jardín y casa a +1.50 m, lote libre al lado); la
+  planta v5 pasa a la planta para obra A-01-O (sin pila); se agrega el plano del frente A-03-F
+  rev. 5 como cuarto plano. La fachada se queda y sigue siendo la imagen al compartir. Los tres
+  planos van a 1800 px en la web y en alta resolución solo en PDF; solo la planta va protegida.
+- **Textos:** sin patio ni pila; "Sala – comedor – cocina"; techo a un agua, del fondo hacia el
+  frente, al jardín; el lavado exterior no se describe (solo está en el plano, preliminar). Sin la
+  nota "Plano referencial, no de obra": se queda el aviso común.
+- **Ventanas de fachada:** 1.50 × 1.10 m en sala y Dormitorio 1 (planta para obra); la elevación
+  publicada todavía dibuja otras medidas y no se cambia por ahora.
+- **Ajustes (v2.2.1):** sale la fila "Alero / cumbrera" de la ficha (la altura del techo a un agua no
+  está medida). La metadata y schema.org de la portada toman el terreno de las modalidades
+  disponibles con la regla de la portada: un solo lote, "en terreno de 200 m²"; varios, "desde".
+  El cambio de modalidades lo hace el usuario: Parte A del SQL 20 (renombra la de 10 × 20) y retiro
+  de la de 5 × 20 desde `/admin`; la fachada y la nota 9 de la planta para obra llegan corregidas
+  en otra ronda.

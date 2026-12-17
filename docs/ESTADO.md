@@ -3,8 +3,8 @@
 > Documento vivo. Claude Code lo actualiza al terminar cada tarea o fase.
 > Mantenerlo corto: solo el presente. La historia vive en git y en DECISIONES.md.
 
-**Última actualización:** 2026-12-07
-**Versión:** v2.1.0 en `main`, desplegada y verificada en el dominio (página `/construir`); **v2.2.0 (edición sin SQL en `/admin`, migración 017) unida a `main`**; v2.0.0: rediseño de la portada (rediseño de la portada); repositorio público en GitHub desde el 2026-11-23. v1.9.1: Next.js 16.4.6 (corrige dos avisos de seguridad); v1.9.0: foto de la tarjeta elegida desde un avance en `/admin` (migración 015); v1.8.1: área construida 47.50 m² (con el corredor techado) fuera de los titulares; v1.8.0: precio por modalidad de venta ($69,000 y $85,000), ilustración en la pantalla 3 del hero, fachada sin bloque visto; antes: foto de los bastones en el hero, sección "Hermano cercano" (salvadoreños en el exterior), casas vendidas ocultas, Diario de obra y panel `/admin`; desplegado en el dominio, sin lanzar (noindex); portal de clientes encendido
+**Última actualización:** 2026-12-17
+**Versión:** v2.2.1 (planos Esparta en lote de 10 × 20); v2.1.0 en `main`, desplegada y verificada en el dominio (página `/construir`); **v2.2.0 (edición sin SQL en `/admin`, migración 017) unida a `main`**; v2.0.0: rediseño de la portada (rediseño de la portada); repositorio público en GitHub desde el 2026-11-23. v1.9.1: Next.js 16.4.6 (corrige dos avisos de seguridad); v1.9.0: foto de la tarjeta elegida desde un avance en `/admin` (migración 015); v1.8.1: área construida 47.50 m² (con el corredor techado) fuera de los titulares; v1.8.0: precio por modalidad de venta ($69,000 y $85,000), ilustración en la pantalla 3 del hero, fachada sin bloque visto; antes: foto de los bastones en el hero, sección "Hermano cercano" (salvadoreños en el exterior), casas vendidas ocultas, Diario de obra y panel `/admin`; desplegado en el dominio, sin lanzar (noindex); portal de clientes encendido
 
 ## Fase actual
 **Fases 6 y 7 cerradas en `v1.0.0` (2026-10-31): el sitio está desplegado en
@@ -12,6 +12,31 @@ https://constructorarocafuerte.com, sin lanzar.** `site.lanzado` apagado (todo c
 `noindex`), acceso premium apagado y portal de clientes encendido (`site.portalClientes` es
 la constante `true`; la variable `NEXT_PUBLIC_PORTAL_CLIENTES` ya no existe y se puede
 quitar de `.env.local`). Lo que falta para lanzar está en "Siguiente".
+
+### Planos Esparta en lote de 10 × 20 (`v2.2.1`, en `main`, 2026-12-17)
+- Planos nuevos (copias exactas de Descargas en `assets/`, PNG de 1800 px generados con sharp en
+  `public/`): planta para obra A-01-O (`plano-casa-esparta-obra`, protegida), conjunto A-04 rev. 7
+  (`plano-conjunto-esparta-a04-r7`; en Descargas venía con el sufijo "(1)": el archivo sin sufijo
+  es la rev. 6) y frente A-03-F rev. 5 (`plano-frente-esparta-a03f-r5`, cuarto plano de la ficha).
+  Salen `plano-casa-esparta-v5` y `plano-esparta-v2` (PNG y PDF); la fachada se queda.
+- Ficha (`#la-casa`): lote de 10.00 × 20.00 m en franjas (cochera 5.00, muro de contención 0.25,
+  jardín +1.50 m 5.25, casa 9.50) y la línea del lote libre; techo a un agua hacia el jardín;
+  "Sala – comedor – cocina" sin pila ni ventana en la nota. Descargas premium con los 3 PDF nuevos.
+- Probado: lint, typecheck y build; ficha a 390 y 1440 px: 200, sin desborde, los 4 planos
+  cargan, los PNG viejos dan 404 y no se referencian; sin "patio" ni "pila" en `/`, `/casas`,
+  `/construir`, `/inversionistas`, `/privacidad` y la ficha.
+- **Pendiente (usuario):** "5 × 20" y "Desde 100 m² de terreno" siguen en la portada y la ficha
+  porque salen de la base (modalidad 1, $69,000). SQL `C:\Proyectos\roca-fuerte-sql\20-plan-lote-10x20.sql`
+  preparado, sin correr. **Por actualizar en los planos:** la fachada publicada (techo a dos aguas
+  y ventanas de 0.80 y 1.20 m) y la nota 9 de la planta para obra (dos aguas): el usuario los manda
+  corregidos en otra ronda.
+- Sale la fila "Alero / cumbrera" del cuadro de áreas (era del techo a dos aguas; la altura del techo
+  a un agua no está medida). La ficha premium (apagada) todavía la menciona.
+- Metadata y schema.org de la portada: el terreno sale de las modalidades disponibles del proyecto
+  actual con la regla de la portada ("en terreno de 200 m²" con un solo lote, "desde" con varios).
+  Con las dos modalidades de hoy dice "desde 100 m²" (verificado en el build); el caso de un solo
+  lote se verifica cuando el usuario retire la de 5 × 20.
+- El usuario corre la Parte A del SQL 20 (la Parte B no se usa) y retira la de 5 × 20 desde `/admin`.
 
 ### Edición sin SQL en `/admin`, P1 (`v2.2.0`, en `main`, 2026-12-07)
 - Plan: `docs/ADMIN_EDICION_PLAN.md`; decisiones en DECISIONES.md (2026-12-07).

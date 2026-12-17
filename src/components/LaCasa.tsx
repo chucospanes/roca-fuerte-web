@@ -14,24 +14,20 @@ export function LaCasa() {
     <section id="la-casa" className="mt-12 scroll-mt-20 border-t border-line pt-10">
       <h2 className="font-display text-2xl font-extrabold">Modelo Esparta</h2>
       <p className="mt-2 max-w-2xl text-lg text-ink-muted">
-        {`${esparta.resumen} Pensada para aprovechar cada metro sin gastar en lo que no hace falta. La casa está en un lote de ${m(esparta.lote.frenteM)} × ${m(esparta.lote.fondoM)}, con estacionamiento, jardín y patio.`}
+        {`${esparta.resumen} Pensada para aprovechar cada metro sin gastar en lo que no hace falta. La casa está en un lote de ${m(esparta.lote.frenteM)} × ${m(esparta.lote.fondoM)}: cochera de 5.00 m a nivel de calle; jardín de 5.25 m y casa en el nivel alto (+1.50 m), con 5.00 m de lote libre al lado de la casa.`}
       </p>
       <div className="mt-6">
-      {/* Móvil: casa, lote, fachada. Escritorio: casa y fachada arriba, lote a todo el ancho abajo. */}
-      <div className="grid gap-6 md:grid-cols-2 md:items-end">
-        {[
-          { ...esparta.planoCasa, anchoCompleto: false },
-          { ...esparta.plano, anchoCompleto: true },
-          { ...esparta.fachada, anchoCompleto: false },
-        ].map((img) => (
-          <figure key={img.src} className={img.anchoCompleto ? "md:order-last md:col-span-2" : undefined}>
+      {/* Móvil: casa, lote, frente y fachada. Escritorio: 2 × 2 en el mismo orden. Solo la planta va protegida. */}
+      <div className="grid gap-6 md:grid-cols-2 md:items-start">
+        {[esparta.planoCasa, esparta.plano, esparta.planoFrente, esparta.fachada].map((img) => (
+          <figure key={img.src}>
             <ImagenAmpliable
               src={img.src}
               alt={img.alt}
               ancho={img.ancho}
               alto={img.alto}
-              protegida={"protegida" in img && img.protegida}
-              sizes={img.anchoCompleto ? "(max-width: 1024px) 100vw, 992px" : "(max-width: 768px) 100vw, 480px"}
+              protegida={img === esparta.planoCasa}
+              sizes="(max-width: 768px) 100vw, 480px"
             />
             <figcaption className="mt-2 font-semibold text-ink">{img.texto}</figcaption>
           </figure>
@@ -52,6 +48,7 @@ export function LaCasa() {
             </li>
           ))}
         </ol>
+        <p className="mt-3 text-ink-muted">{esparta.lote.loteLibre}</p>
       </div>
 
       <div className="mt-10 grid gap-8 md:grid-cols-[1fr_1.4fr]">
@@ -85,10 +82,6 @@ export function LaCasa() {
             <dt className="text-ink-muted">Techo</dt>
             <dd>
               {esparta.techo.cubierta}
-            </dd>
-            <dt className="text-ink-muted">Alero / cumbrera</dt>
-            <dd>
-              {m(esparta.techo.aleroM)} / {m(esparta.techo.cumbreraM)}
             </dd>
             <dt className="text-ink-muted">Pretil de fachada</dt>
             <dd>

@@ -12,11 +12,18 @@ import { sesionVerificada } from "@/lib/supabase/servidor";
  * `assets/` se incluye en el despliegue con `outputFileTracingIncludes` (next.config.ts).
  */
 const ARCHIVOS = {
-  "plano-casa-esparta-v5.pdf": {
-    origen: "plano-casa-esparta-v5.pdf",
+  "plano-casa-esparta-obra.pdf": {
+    origen: "plano-casa-esparta-obra.pdf",
     nombre: "Casa-Modelo-Esparta-plano-casa.pdf",
   },
-  "plano-esparta-v2.pdf": { origen: "plano-esparta-v2.pdf", nombre: "Casa-Modelo-Esparta-plano-lote.pdf" },
+  "plano-conjunto-esparta-a04-r7.pdf": {
+    origen: "plano-conjunto-esparta-a04-r7.pdf",
+    nombre: "Casa-Modelo-Esparta-plano-lote.pdf",
+  },
+  "plano-frente-esparta-a03f-r5.pdf": {
+    origen: "plano-frente-esparta-a03f-r5.pdf",
+    nombre: "Casa-Modelo-Esparta-plano-frente.pdf",
+  },
   "fachada-esparta.pdf": { origen: "fachada-esparta.pdf", nombre: "Casa-Modelo-Esparta-fachada.pdf" },
 } as const;
 

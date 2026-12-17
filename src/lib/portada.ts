@@ -1,3 +1,4 @@
+import { esparta } from "@/content/esparta";
 import { casasDisponibles, leerObraEnCurso, type CasaListada, type EtapaCasa } from "@/lib/casas";
 
 /**
@@ -13,6 +14,15 @@ export async function leerProyecto(): Promise<Proyecto | null> {
   if (obra.ok && obra.datos && obra.datos.casa.estado !== "vendida") return obra.datos;
   const casa = disponibles?.[0];
   return casa ? { casa, etapas: [] } : null;
+}
+
+/**
+ * Lotes (m²) de las modalidades disponibles del proyecto actual, para la metadata y schema.org.
+ * Sin proyecto, sin modalidades o con Supabase caído, el lote del modelo (`esparta.lote`).
+ */
+export async function lotesDelProyecto(): Promise<number[]> {
+  const lotes = (await leerProyecto())?.casa.modalidades.map((m) => m.lote_m2) ?? [];
+  return lotes.length > 0 ? lotes : [esparta.lote.frenteM * esparta.lote.fondoM];
 }
 
 /** La etapa en curso del proyecto (para la tarjeta del hero); null si no hay una en proceso. */
